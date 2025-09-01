@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crypto Corner by Cornelius Mogambi</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #eee;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1e1e1e;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    header p {
+      margin: 5px 0 15px;
+      font-style: italic;
+      color: #ccc;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #4fc3f7;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    section {
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    article {
+      background-color: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    article:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      background-color: #1e1e1e;
+      color: #aaa;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      max-width: 500px;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #222;
+      color: #eee;
+    }
+
+    form button {
+      background-color: #4fc3f7;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #039be5;
+    }
+
+    h2 {
+      border-bottom: 2px solid #4fc3f7;
+      padding-bottom: 5px;
+    }
+
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Crypto Corner</h1>
+    <p>by Cornelius Mogambi</p>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="hero reveal">
+      <h2>Welcome to the Crypto Corner</h2>
+      <p>Unpacking the Future of Finance, One Block at a Time.</p>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+      <h2>About Cornelius Mogambi</h2>
+      <p>Hi! I’m Cornelius Mogambi, a crypto enthusiast passionate about blockchain technology and the future of decentralized finance. This blog is where I share news, guides, and insights on the crypto world.</p>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="reveal">
+      <h2>Blog Posts</h2>
+
+      <article id="post1">
+        <h3>What is Bitcoin? A Beginner’s Guide</h3>
+        <p><small>Posted on September 1, 2025</small></p>
+        <p>Bitcoin is the first decentralized cryptocurrency. It allows peer-to-peer transactions over a secure network without needing banks. Learn how it works, where to get it, and why it matters.</p>
+      </article>
+
+      <article id="post2">
+        <h3>Ethereum vs Solana: Which One Wins?</h3>
+        <p><small>Posted on August 28, 2025</small></p>
+        <p>Ethereum and Solana are two of the biggest smart contract platforms. We break down the differences, pros, and cons of each to help you decide where to invest or build.</p>
+      </article>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+      <h2>Contact Me</h2>
+      <form action="#" method="post">
+        <label for="name">Your Name:</label><br>
+        <input type="text" id="name" name="name" required><br>
+
+        <label for="email">Your Email:</label><br>
+        <input type="email" id="email" name="email" required><br>
+
+        <label for="message">Your Message:</label><br>
+        <textarea id="message" name="message" rows="5" required></textarea><br>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cornelius Mogambi. All rights reserved.</p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const revealSections = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealSections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+
+</body>
+</html>
